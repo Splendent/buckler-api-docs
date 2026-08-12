@@ -1,0 +1,14 @@
+{
+  "name": "buckler-api-docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial documentation for Buckler's Boot Camp Next.js data routes",
+  "type": "module",
+  "scripts": {
+    "docs:check": "node scripts/validate-docs.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
