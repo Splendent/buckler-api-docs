@@ -8,6 +8,8 @@ Contributions must be based on behavior visible through the public Buckler web f
 
 Never include credentials, cookies, tokens, raw real-user responses, personal data, private machine paths, or generated research dumps. Use fictional names and identifiers in every sample, minimize payloads, and remove values not needed to demonstrate a shape.
 
+Undocumented endpoints may still exist. Contributions describing a newly observed route are welcome when the route was encountered through normal, authorized use of the public Buckler frontend. Include the observation date, locale, relevant account/UI context, sanitized request shape, sanitized top-level response keys, and whether the result was reproduced. Do not brute-force route names, bypass access controls, or submit private game-service endpoints.
+
 ## Documentation standard
 
 - Label claims **Confirmed**, **Observed**, **Inferred**, or **Unverified** using the definitions in the README.

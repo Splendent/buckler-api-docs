@@ -34,6 +34,12 @@ Every technical claim should be read with one of these labels:
 
 Absence from this repository is intentional: only verified routes and fields are documented as usable.
 
+## Coverage limitations
+
+This reference is **not an exhaustive inventory** of every Buckler endpoint. Other routes may exist but remain undiscovered, may be loaded dynamically by parts of the frontend that were not observed, may require different account state or locale, or may appear only during limited-time events and future deployments. A route being absent here means **not yet documented**, not that it cannot exist.
+
+New endpoints should be added only after they are observed through normal, authorized use of the public Buckler frontend and reproduced with conservative request volume. Please do not brute-force paths, bypass access controls, or publish secrets or private user data. See [CONTRIBUTING.md](CONTRIBUTING.md) for the evidence and sanitization requirements.
+
 ## Provenance
 
 The documentation is based on observations made against the public Buckler's Boot Camp web frontend in 2026, then checked against a read-only application client and research scripts. No live authenticated requests were made to produce this repository. Because the interface is undocumented, every observation can drift.

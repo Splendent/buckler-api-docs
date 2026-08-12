@@ -8,6 +8,15 @@ GET /6/buckler/_next/data/{buildId}/{locale}/{relativePath}
 
 Most require authentication. Response data is nested under `pageProps`. Treat every field as optional and see [schemas](schemas.md).
 
+## Coverage notice
+
+This list contains routes confirmed during the documented 2026 research pass; it is not proof that Buckler has no other endpoints. Additional routes may be undiscovered, dynamically requested only by unobserved frontend features, restricted to particular account states or locales, temporary, or introduced by later deployments. Therefore:
+
+- absence from this page means **not currently documented**, not **confirmed nonexistent**;
+- routes labeled non-useful or unverified describe only the observed deployment and request context;
+- new findings should be captured from normal, authorized frontend use, reproduced carefully, dated, and assigned a confidence label;
+- path brute-forcing, access-control bypasses, and publication of credentials or private user payloads are outside this project's scope.
+
 ## Fighter search and lists
 
 | Relative path | Primary `pageProps` data | Notes |
