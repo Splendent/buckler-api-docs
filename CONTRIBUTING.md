@@ -2,6 +2,8 @@
 
 Thank you for helping keep this reference accurate and safe.
 
+Issues and pull requests are welcome and will be reviewed. Opening an issue before a larger change is encouraged so its scope and evidence requirements can be discussed. Review does not guarantee acceptance: changes must remain reproducible, narrowly scoped, sanitized, and consistent with the safety rules below.
+
 ## Ground rules
 
 Contributions must be based on behavior visible through the public Buckler web frontend and must comply with Capcom's terms and applicable law. Do not probe private game services, evade controls, defeat nonces, document replay-download mechanisms, or publish proprietary assets.

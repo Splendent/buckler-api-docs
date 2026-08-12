@@ -48,7 +48,11 @@ The documentation is based on observations made against the public Buckler's Boo
 
 Expect breaking changes. Before relying on any field, handle missing values, validate both HTTP and embedded status codes, and be prepared to rediscover the current Next.js `buildId`.
 
-Contributions are welcome under [CONTRIBUTING.md](CONTRIBUTING.md). Please read [SECURITY.md](SECURITY.md) before reporting exposed secrets or privacy issues.
+## Issues and pull requests welcome
+
+Issues and pull requests are welcome and will be reviewed. Use issues for corrections, newly observed behavior, documentation gaps, and carefully scoped proposals. Pull requests should follow the evidence, sanitization, and safety requirements in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Please read [SECURITY.md](SECURITY.md) before reporting exposed secrets or privacy issues; sensitive reports must not be posted in a public issue.
 
 ## License and trademarks
 
