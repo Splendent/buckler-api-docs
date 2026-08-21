@@ -85,6 +85,28 @@ The numeric `replay_battle_type` values observed were `1` Ranked Match, `2` Casu
 
 Additional observed filters include `character_filter`, string `character_id` slugs, `platform`, `user_status`, and region fields. Their combinations are fragile: a broad combination of character, platform, user-status, and region filters produced embedded `400` responses. Start with minimal parameters and add only values presented by the current page's filter metadata. Character-specific league requests were observed with `character_filter=4` and a string slug such as `ken`, but should be revalidated against the current UI.
 
+### Ranking filter enums — Confirmed 2026-08-22
+
+Every ranking page (except avatar) returns its filter metadata in `pageProps`. Values are strings.
+
+**`league_rank`** (league only) — full enum: `0` All; `1`–`5` Rookie 1–5; `6`–`10` Iron 1–5; `11`–`15` Bronze 1–5; `16`–`20` Silver 1–5; `21`–`25` Gold 1–5; `26`–`30` Platinum 1–5; `31`–`35` Diamond 1–5; `36` Master. Verified 200 for 0, 1, 35, 36 and default (no param); `37` → embedded 400.
+
+**`character_group`** — `1` All, `2` Max LP / Max MR, `3` Selected Character, `4` Specified Character.
+
+**`character_id`** — string slugs with metadata `{value, label, alpha, time_line, tool_name, release_ym, url_name, sort}`; 32 entries observed including new fighters `alex` (202603), `ingrid` (202605), `yasmine` (202608), plus `random` (`sort: 254`). Note there is no `all` entry in this enum.
+
+**`crossplay`** — `1` All, `2` On Same Platform.
+
+**`corresponding_user`** (labelled `user_status` in some clients) — `1` everyone, `2` same club, `3` friends, `4` followers (labels localized).
+
+**`home_category_id`** — `0` All, `1` Africa, `2` Asia, `3` Europe, `4` South America, `5` North America, `6` Oceania, `7` Specific Region (then `home_id` picks the country; ~200 entries).
+
+**Arcade-only:** `stage` (`1`→"5", `2`→"12" labels) and `target_month` (`0` This Month, `1` Last Month).
+
+**Pagination:** ranking pages are 20 items; `total_page` reflects real size (e.g. master season_type=1 → 23040 pages). Requesting beyond `total_page` still returns HTTP 200 with an echoed `current_page`; it does not error or clamp to the last populated page.
+
+Verified working filter combos this pass: `ranking/master.json?character_filter=4&character_id=gouki&page=1` (200), `ranking/league.json?league_rank=36&character_filter=4&character_id=ken&page=1` (200), `ranking/master.json?crossplay=2&page=1` (200).
+
 ## Clubs, information, events, and account pages
 
 | Relative path | Primary `pageProps` data |
@@ -93,20 +115,69 @@ Additional observed filters include `character_filter`, string `character_id` sl
 | `club/search/result.json` | `circle_search_result_list` |
 | `club/search/recommend.json` | `recommend` |
 | `club/list.json` | `joined_circle_list` |
-| `club/myclub.json` | `common` (embedded `statusCode: 200` observed 2026-08-21) |
+| `club/[clubid].json` | `circle_base_info`, `circle_member_list`, `circle_timeline_list`, `main_circle_id` | Public club detail; `{clubid}` is the numeric `circle_id` from any club list/recommend payload (Confirmed 2026-08-22). |
+| `club/myclub.json` | `common` only (`{appEnv, isError, loginUser, statusCode}`); no club payload for an account without a club | Confirmed 2026-08-22. |
 | `club/scout.json` | `received_invite_list` |
 | `club/application.json` | `join_request_list` |
-| `information/all/{page}.json` | `info_list`, `current_page`, `max_page` |
+| `information/all/{page}.json` | `info_list`, `current_page`, `max_page`, `total_num` |
+| `information/{categorySlug}/{page}.json` | same shape as `information/all` | Category variants (Confirmed 2026-08-22): `update_maintenance` (max_page 9, total 82) and `battle_change` (max_page 2, total 17). Other category values 404. A `?category=` query on `information/all` is accepted but **ignored** (returns the unfiltered list). Out-of-range pages return HTTP 200 with `info_list: []` and `current_page` echoed back; page `0` behaves like page 1. |
+| `information/detail/{slug}.json` | `info` (same item shape as `info_list` entries) | Confirmed 2026-08-22 with real slugs from the listing, e.g. `update20260803`, `battle_change20260803`. Slug format is `<categoryPrefix><YYYYMMDD>`; arbitrary slugs 404. `info` item fields: `author`, `body`, `category`, `categorySlug`, `css`, `externalUrl`, `eyecatch`, `javascript`, `language`, `modifiedDate`, `releaseDate`, `seoDescription`, `seoTitle`, `slug`, `snsImage`, `title`, `type`. |
+| `information/lang/select.json` | locale shell only (`__namespaces`: common, error, information, profile, terms) | Observed 2026-08-22: HTML-page-only language selector. |
 | `event/schedule.json` | `mame_list`, `extreme_list`, `lucky_cabinet` |
-| `battle_change.json` | `adjust` |
+| `battle_change.json` | `adjust` | See Battle change section below. |
 || `minigame.json` | `common` (embedded `statusCode: 200` observed 2026-08-21) |
-|| `welcome.json` | `common` (HTTP 200 confirmed 2026-08-21; page-specific data absent) |
+|| `welcome.json` | locale shell (`__namespaces`: common, error, profile, terms, welcome); HTML-only page |
 || `point/history.json` | `point`, `point_history` for the authenticated account |
 | `reward/fightingpass.json` | `battle_pass_list` |
 | `reward/challenge.json` | `challenge_list` |
 | `reward/masterpass.json` | `master_rate_pass_list` |
-| `setting/base.json` | `region`, `user_data` |
-| `setting/profile.json` | profile-card fields |
+| `setting/base.json` | **Redirect** — pageProps carries only `__N_REDIRECT`/`__N_REDIRECT_STATUS` when probed via page-data (re-confirmed 2026-08-22); real data is delivered on the HTML navigation, not via `_next/data`. |
+| `setting/profile.json` | Same redirect behavior as `setting/base.json`. |
+
+### Battle change (`battle_change*`) — Confirmed 2026-08-22
+
+All three route levels return the same `adjust` object; deeper routes just preset `current_version` / `current_fighter`.
+
+`adjust` keys: `title`, `title_bg`, `policy[]`, `common[]`, `fighter[]`, `current_version`, `current_fighter`, `versions[]`, `fighter_list[]`.
+
+| Field | Shape |
+| --- | --- |
+| `versions` | `{id: "YYYYMMDD" | "YYYYMM", title}` list, newest first. 21 entries observed in this deployment (20260803 … 20230724). |
+| `fighter_list` | `{fighter_id, fighter_alpha, fighter_tool_name, fighter_url_name, current, exist}` × 30 (all `exist: true`). |
+| `policy` / `common` | `[{title, body: [{category, text}]}]`; text may contain `<br>` HTML. |
+| `fighter` | `[{fighter_id: "Luke", detail: [{title, body: [{category, text}]}]}]` for every adjusted character. |
+| `body[].category` values observed | `調整` (adjustment), `不具合修正` (bug fix) — Japanese regardless of locale. |
+
+Verified combos (all HTTP 200): `battle_change/{version}.json` for the three newest versions; `battle_change/20260803/{luke,gouki,cviper,ingrid}.json`. A non-character slug (`all`) returns HTTP 404.
+
+### Contests and health pages — Confirmed 2026-08-22
+
+| Relative path | Primary `pageProps` data | Notes |
+| --- | --- | --- |
+| `artcontest3.json` | `artcontest`, `artcontestList` | Art contest gallery; no auth-gated fields observed. |
+| `artcontest3/vote.json` | `artcontest`, `artcontestList`, `today` | Vote view adds `today`. Voting itself is a write — not probed. |
+| `avatarcontest_3rdanniv.json` | `avatarcontest`, `avatarcontestList` | Avatar contest variant. |
+| `avatarcontest_3rdanniv/vote.json` | same + `today` | |
+| `_health-check.json` | `common` | Infrastructure probe page. |
+
+### Auth and error pages — Observed 2026-08-22
+
+These are flow-control HTML pages; their page-data responses carry no usable data:
+
+- Redirect shells (`__N_REDIRECT` + status): `auth/login`, `auth/loginep`, `auth/postlogin`, `auth/logoutep`, `auth/register`, `auth/select-platform`, `auth/agree-terms`.
+- `common`-only: `auth/logout`, `auth/registered`.
+- Locale shells only: `auth/error-expired`, `auth/error-maintenance`, `auth/error-noplaydata`, `auth/error-relogin`, `auth/error-system`, `auth/withdrawal-done`, `400`, `404`.
+- `auth/relogin`, `auth/reloginep`: **HTTP 403** via direct page-data GET.
+- `auth/withdrawal`: **HTTP 403** via page-data GET (account-deletion flow; deliberately not pursued further).
+- `500`: real HTTP 500.
+
+### Club search result parameters
+
+| Parameter | Status | Meaning |
+| --- | --- | --- |
+| `word` | Confirmed | Substring match on club name; empty string → embedded 400. |
+| `platform` | Confirmed | `0` all platforms, `1` own platform only (both verified 200). |
+| `page` | Confirmed | 1-based. |
 
 Account-scoped routes can expose sensitive relationship or profile information. Prefer not to collect them unless the user-facing feature requires them.
 
@@ -114,22 +185,44 @@ Account-scoped routes can expose sensitive relationship or profile information. 
 
 The `minigame` page chunk mines a family of real JSON API endpoints under `/6/buckler/api/` — these are **not** `_next/data/{buildId}` routes and do not depend on the buildId:
 
-| Relative path | Status | Observed response |
-| --- | --- | --- |
-| `api/minigame/status` | Confirmed | `{"data":{"event":"user_not_found","stamp":false}}` for an account that has not started the minigame. |
-| `api/minigame/exchange/list` | Confirmed | Same `user_not_found` shape. |
-| `api/minigame/user` | Observed | HTTP 504 gateway timeout on first probe; retry needed. |
-| `api/minigame/encyclopedia/list` | Observed | HTTP 404 HTML error page; likely needs query params (e.g. pagination) or a different base path. |
-| `api/minigame/cleaning`, `cure`, `eggs`, `serving`, `training`, `exchange/start`, `encyclopedia/nfb` | Unverified | Mined from the client chunk; write/action-shaped endpoints left untouched per read-only guardrail. |
+| Relative path | Method | Status | Observed response |
+| --- | --- | --- | --- |
+| `api/minigame/status` | GET | Unverified-with-exact-blocker | `403 {"message":"AuthError"}` with the session cookie that fully authenticates `_next/data` routes (2026-08-22, multiple header variants incl. Origin/XHR). The minigame canvas client calls it from the game page origin with `Content-Type: application/json` and no auth header, so auth is likely cookie-context-bound (SameSite/origin) or requires a game-session cookie set by the minigame bootstrap. `user` and `encyclopedia/nfb` additionally hang to timeout. |
+| `api/minigame/exchange/list` | GET | Unverified-with-exact-blocker | Same 403 `AuthError`. |
+| `api/minigame/encyclopedia/list` | GET | Unverified-with-exact-blocker | Same 403 `AuthError` (the July-era 404 HTML no longer occurs). |
+| `api/minigame/user` | POST | Unverified (write) | Registers a minigame user; no body. Write-shaped — not probed. |
+| `api/minigame/eggs` | GET / POST | Unverified (POST is a write) | GET reads current egg state; POST body `{"id": <egg id>}` selects an egg. |
+| `api/minigame/training` | POST | Unverified (write) | Body `{"type": <1-based training type>}`. |
+| `api/minigame/cleaning` | POST | Unverified (write) | Body `{"type": <n>}` (default 1). |
+| `api/minigame/serving` | POST | Unverified (write) | Body `{"type": <n>}` (default 1). |
+| `api/minigame/cure` | POST | Unverified (write) | Body `{"type": <n>}` (default 1). |
+| `api/minigame/exchange/start` | POST | Unverified (write) | Starts an exchange match (slot index argument client-side). |
+| `api/minigame/encyclopedia/nfb` | POST | Unverified (write) | Body `{"monster_id": <id>}` — registers a "newly found beast" in the encyclopedia. |
 
-Mined literals also reference static asset manifests (`/img/asset.json`, `/img/bg_asset.json`, `/img/stage_asset.json`, etc.) under the minigame asset root.
+Client-side (mined from the minigame chunk, 2026-08-22):
+
+- All calls are same-origin `fetch` with only `Content-Type: application/json`; **no Authorization header, no buckler_id header, no credentials mode** — the browser supplies cookies implicitly, which explains why off-context probes get `AuthError`.
+- Responses are `{data: {...}}` envelopes; `data.event` values observed in the client: `training`, `exchange`; richer objects carry `monster` state (`is_ferver`, `exchange_time`), `exchangeResult` (`is_spmatch`), `exchangeList`, `books`, and per-monster stats `power` / `speed` / `technic` / `guard` / `age`.
+- GET endpoints append a dev-only debug query string (`?dipflg=true&d_training=…&d_fever=…&d_exchange=…&d_en_full=…&d_not_death=…`) when a dev flag is set; production requests have no query string.
+- Asset manifests (`/img/asset.json`, `/img/bg_asset.json`, `/img/dot_asset.json`, `/img/ending_asset.json`, `/img/food_asset.json`, `/img/pattern_asset.json`, `/img/stage_asset.json`) are static files under the minigame asset root, not data endpoints.
 
 ## Known non-useful or redirecting page-data routes
 
 These findings prevent false assumptions; they are not supported data endpoints:
 
-- **Observed:** `stats.json`, `stats/dia*.json`, and `stats/usagerate*.json` generally returned HTTP 200 shells with only `__lang`, rather than chart data.
-- **Observed:** `profile/{sid}/battlelog/avatar` redirected through Next.js metadata and was not a JSON battle log.
-- **Observed (2026-08-21):** `welcome.json`, `profile/auth.json`, and `reward/kudos.json` returned HTTP 200 shells carrying only locale namespaces (`__lang`, `__namespaces`) via page-data requests; they appear to be HTML-page-only features.
-- **Observed (2026-08-21):** `information/detail/{slug}.json` returned `404` for an arbitrary slug; a real slug from the news listing has not yet been tested.
-- **Unverified:** the stats UI likely obtains chart data elsewhere, but no stable public JSON route was verified. This project intentionally does not speculate about it.
+- **Observed:** `stats.json`, `stats/dia*.json`, and `stats/usagerate*.json` returned HTTP 200 locale shells (only `__lang`/`__namespaces`, namespaces include `stats`) again on 2026-08-22, including dated variants such as `stats/dia/202607` and `stats/usagerate/202607`. Chart data still loads client-side from an undiscovered source.
+- **Observed:** `profile/{sid}/battlelog/avatar` redirected through Next.js metadata and was not a JSON battle log (re-confirmed 2026-08-22: pageProps carries only `__N_REDIRECT`).
+- **Observed (2026-08-22):** `welcome.json`, `information/lang/select.json`, `profile/auth.json`, `reward/kudos.json`, the auth/error family, `400.json`, and `404.json` are locale shells carrying only `__lang`/`__namespaces`; HTML-page-only features.
+- **Observed (2026-08-22):** `setting/base.json` and `setting/profile.json` now return redirect shells (`__N_REDIRECT`) instead of account data via page-data.
+- **Resolved (2026-08-22):** `information/detail/{slug}.json` works with real slugs mined from `information/all` — see the Information section.
+- **Unverified-with-exact-blocker:** the stats UI chart data source; no stable public JSON route verified across two passes.
+
+## Unmapped hints
+
+Literals, query params, and enum values mined from page chunks that are **not yet attributed** to a documented endpoint (2026-08-22 pass):
+
+- `redirect_url` — query parameter mined from both the `minigame` and `welcome` chunks; likely consumed by the HTML pages post-login redirect, not observed on any page-data route.
+- Minigame dev-only debug query keys: `dipflg`, `d_training`, `d_fever`, `d_exchange`, `d_en_full`, `d_not_death` (client-side debug flag gating, never sent in production).
+- Minigame client fields without a confirmed server endpoint mapping: `d_care_point`, `d_e_reroll`, `d_egg_point`, `d_memento_point`, `memento_flg`, `memento_hash`, `memento_point_per_after`/`_before`, `egg_point_per_after`/`_before`, `max_monster_count`, `monster_count`, `fighters_id`. These read like server response fields for endpoints only reachable with an initialized minigame user.
+- `/assets/minigame` and `/img/char/` path prefixes in the minigame chunk — static asset roots.
+- `stats` namespace present in locale shells of every stats route; actual chart JSON source still unmapped (see Known non-useful section).

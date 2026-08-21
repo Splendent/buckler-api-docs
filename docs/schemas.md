@@ -212,15 +212,56 @@ avatar
 
 `equiped` is the upstream spelling in the observed payload. Club profile data included `joined_circle_list` and `main_circle_id` beside `fighter_banner_info`.
 
-## Minigame API payloads (2026-08-21)
+## Minigame API payloads (2026-08-21, revised 2026-08-22)
 
-Read-only GETs on `/6/buckler/api/minigame/*` returned a compact envelope rather than `pageProps`:
+`/6/buckler/api/minigame/*` returns a compact envelope rather than `pageProps`. Direct off-context GETs are rejected with `403 {"message":"AuthError"}`; the earlier observed `user_not_found` shape (fictionalized):
 
 ```json
 { "data": { "event": "user_not_found", "stamp": false } }
 ```
 
-`event` is a status string; accounts that have engaged with the Buckler minigame should expect richer objects in `data`. Treat all fields optional.
+Engaged accounts receive richer `data` objects per the client chunk: `event: "training" | "exchange"`, `monster` (with `is_ferver`, `exchange_time`, `power`, `speed`, `technic`, `guard`, `age`), `exchangeResult` (`is_spmatch`), `exchangeList`, `books`. All optional.
+
+## Battle change (`adjust`)
+
+```json
+{
+  "adjust": {
+    "title": "MM.DD.YYYY update",
+    "title_bg": "",
+    "current_version": "YYYYMMDD",
+    "current_fighter": "",
+    "policy": [{ "title": "Overall Concept", "text": "Example policy text" }],
+    "common": [{ "title": "Drive Reversal", "body": [{ "category": "不具合修正", "text": "Example fix note" }] }],
+    "fighter": [{ "fighter_id": "Luke", "detail": [{ "title": "Move Name", "body": [{ "category": "調整", "text": "Example adjustment" }] }] }],
+    "versions": [{ "id": "YYYYMMDD", "title": "MM.DD.YYYY update" }],
+    "fighter_list": [{ "fighter_id": "luke", "fighter_alpha": "LUKE", "fighter_tool_name": "luke", "fighter_url_name": "luke", "current": false, "exist": true }]
+  }
+}
+```
+
+## Information listing / detail
+
+```json
+{
+  "pageProps": {
+    "info_list": [{
+      "slug": "updateYYYYMMDD",
+      "category": "Update/Maintenance",
+      "categorySlug": "update_maintenance",
+      "type": "info",
+      "title": "Update Notice",
+      "author": "", "body": "", "css": [], "javascript": [],
+      "externalUrl": "", "eyecatch": "", "snsImage": "",
+      "language": "en", "releaseDate": "...", "modifiedDate": "...",
+      "seoTitle": "", "seoDescription": ""
+    }],
+    "current_page": 1, "max_page": 14, "total_num": 133
+  }
+}
+```
+
+`information/detail/{slug}.json` returns the same item shape under `info`. Category routes use `information/{categorySlug}/{page}.json` with `categorySlug` ∈ {`update_maintenance`, `battle_change`} observed.
 
 ## Type-handling recommendations
 
