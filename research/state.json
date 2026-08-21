@@ -1,0 +1,353 @@
+{
+  "buildId": "jjrZVJcYhS5wgT9wuysOV",
+  "manifestHash": "98f22f0972d5",
+  "routes": [
+    "/400",
+    "/404",
+    "/500",
+    "/_error",
+    "/_health-check",
+    "/artcontest3",
+    "/artcontest3/vote",
+    "/auth/agree-terms",
+    "/auth/error-expired",
+    "/auth/error-maintenance",
+    "/auth/error-noplaydata",
+    "/auth/error-relogin",
+    "/auth/error-system",
+    "/auth/login",
+    "/auth/loginep",
+    "/auth/logout",
+    "/auth/logoutep",
+    "/auth/postlogin",
+    "/auth/register",
+    "/auth/registered",
+    "/auth/relogin",
+    "/auth/reloginep",
+    "/auth/select-platform",
+    "/auth/withdrawal",
+    "/auth/withdrawal-done",
+    "/avatarcontest_3rdanniv",
+    "/avatarcontest_3rdanniv/vote",
+    "/battle_change",
+    "/battle_change/[version]",
+    "/battle_change/[version]/[character_id]",
+    "/club/[clubid]",
+    "/club/application",
+    "/club/list",
+    "/club/myclub",
+    "/club/scout",
+    "/club/search",
+    "/club/search/recommend",
+    "/club/search/result",
+    "/event/schedule",
+    "/fighterslist/application",
+    "/fighterslist/block",
+    "/fighterslist/follow",
+    "/fighterslist/friend",
+    "/fighterslist/mvp",
+    "/fighterslist/receivedrequest",
+    "/fighterslist/search",
+    "/fighterslist/search/result",
+    "/fighterslist/winning",
+    "/information/[category]/[page]",
+    "/information/all/[page]",
+    "/information/detail/[slug]",
+    "/information/lang/select",
+    "/minigame",
+    "/point/history",
+    "/profile/[sid]",
+    "/profile/[sid]/avatar",
+    "/profile/[sid]/battlelog",
+    "/profile/[sid]/battlelog/avatar",
+    "/profile/[sid]/battlelog/casual",
+    "/profile/[sid]/battlelog/custom",
+    "/profile/[sid]/battlelog/hub",
+    "/profile/[sid]/battlelog/rank",
+    "/profile/[sid]/battlelog/tounament",
+    "/profile/[sid]/club",
+    "/profile/[sid]/play",
+    "/profile/auth",
+    "/ranking/arcade",
+    "/ranking/avatar",
+    "/ranking/league",
+    "/ranking/master",
+    "/ranking/point",
+    "/reward/challenge",
+    "/reward/fightingpass",
+    "/reward/kudos",
+    "/reward/masterpass",
+    "/setting/base",
+    "/setting/profile",
+    "/stats",
+    "/stats/dia",
+    "/stats/dia/[YYYYMM]",
+    "/stats/dia_master",
+    "/stats/dia_master/[YYYYMM]",
+    "/stats/usagerate",
+    "/stats/usagerate/[YYYYMM]",
+    "/stats/usagerate_master",
+    "/stats/usagerate_master/[YYYYMM]",
+    "/welcome"
+  ],
+  "routeChunks": {
+    "/400": [
+      "static/chunks/pages/400-169060494e43b5e4.js"
+    ],
+    "/404": [
+      "static/chunks/pages/404-94f326f8b1a044aa.js"
+    ],
+    "/500": [
+      "static/chunks/pages/500-a8ab890985360577.js"
+    ],
+    "/_error": [
+      "static/chunks/pages/_error-e526aba4b5c06a5e.js"
+    ],
+    "/_health-check": [
+      "static/chunks/pages/_health-check-8f4b065a7bdda2d7.js"
+    ],
+    "/artcontest3": [
+      "static/css/0c9fcb515ea78bd6.css",
+      "static/chunks/pages/artcontest3-76c52589ba480eab.js"
+    ],
+    "/artcontest3/vote": [
+      "static/css/a86acfdcbff68cb7.css",
+      "static/chunks/pages/artcontest3/vote-b194cbadb83c453d.js"
+    ],
+    "/auth/agree-terms": [
+      "static/css/2aa75a840a65ad2a.css",
+      "static/chunks/pages/auth/agree-terms-9d6b0b6407c7e90e.js"
+    ],
+    "/auth/error-expired": [
+      "static/chunks/pages/auth/error-expired-1ff318584f312c31.js"
+    ],
+    "/auth/error-maintenance": [
+      "static/chunks/pages/auth/error-maintenance-82af6c50df63d2fe.js"
+    ],
+    "/auth/error-noplaydata": [
+      "static/chunks/pages/auth/error-noplaydata-b8a23f53e3456fc4.js"
+    ],
+    "/auth/error-relogin": [
+      "static/chunks/pages/auth/error-relogin-2775d822870222ac.js"
+    ],
+    "/auth/error-system": [
+      "static/chunks/pages/auth/error-system-9ce7e8f0c2057f51.js"
+    ],
+    "/auth/login": [
+      "static/chunks/pages/auth/login-c43f9ffc98cb2633.js"
+    ],
+    "/auth/loginep": [
+      "static/chunks/pages/auth/loginep-d79fa1009004a0c9.js"
+    ],
+    "/auth/logout": [
+      "static/chunks/pages/auth/logout-5789503035a99ce3.js"
+    ],
+    "/auth/logoutep": [
+      "static/chunks/pages/auth/logoutep-6e73f0887d24d0fd.js"
+    ],
+    "/auth/postlogin": [
+      "static/chunks/pages/auth/postlogin-6587ba274442e8fc.js"
+    ],
+    "/auth/register": [
+      "static/css/0d0cff6a1bb364c3.css",
+      "static/chunks/pages/auth/register-3704a2d337ff21f4.js"
+    ],
+    "/auth/registered": [
+      "static/css/db15cb501e24671f.css",
+      "static/chunks/pages/auth/registered-0ebba6141db4572f.js"
+    ],
+    "/auth/relogin": [
+      "static/chunks/pages/auth/relogin-8298fba010d12f26.js"
+    ],
+    "/auth/reloginep": [
+      "static/css/088933e2408541cd.css",
+      "static/chunks/pages/auth/reloginep-cecffa51f8f02c09.js"
+    ],
+    "/auth/select-platform": [
+      "static/css/43dcf187ef753249.css",
+      "static/chunks/pages/auth/select-platform-8360ca38fe92b067.js"
+    ],
+    "/auth/withdrawal": [
+      "static/chunks/pages/auth/withdrawal-67264047e0686643.js"
+    ],
+    "/auth/withdrawal-done": [
+      "static/chunks/pages/auth/withdrawal-done-853b7ed91999d90a.js"
+    ],
+    "/avatarcontest_3rdanniv": [
+      "static/css/3ab5931075e79fc0.css",
+      "static/chunks/pages/avatarcontest_3rdanniv-bf2fe8c0535ecbe0.js"
+    ],
+    "/avatarcontest_3rdanniv/vote": [
+      "static/css/7810595b05814a37.css",
+      "static/chunks/pages/avatarcontest_3rdanniv/vote-f5b0cedd6679cc7d.js"
+    ],
+    "/battle_change": [
+      "static/chunks/pages/battle_change-e86a10be436e88a6.js"
+    ],
+    "/battle_change/[version]": [],
+    "/battle_change/[version]/[character_id]": [],
+    "/club/application": [
+      "static/chunks/pages/club/application-8649ee44b925f8c9.js"
+    ],
+    "/club/list": [
+      "static/chunks/pages/club/list-e8d918b5902310f6.js"
+    ],
+    "/club/myclub": [
+      "static/chunks/pages/club/myclub-f19f7255e794e0e1.js"
+    ],
+    "/club/scout": [
+      "static/chunks/pages/club/scout-0eed87f42f4289fe.js"
+    ],
+    "/club/search": [
+      "static/css/0648b834a74aa8c7.css",
+      "static/chunks/pages/club/search-a690ab632f120db0.js"
+    ],
+    "/club/search/recommend": [
+      "static/css/de08bd88caccb559.css",
+      "static/chunks/pages/club/search/recommend-36ce1047bfc10677.js"
+    ],
+    "/club/search/result": [
+      "static/css/bd7a44b21fe666d1.css",
+      "static/chunks/pages/club/search/result-4b0f4bf6c544db5f.js"
+    ],
+    "/club/[clubid]": [
+      "static/css/32543bee32c9e45e.css"
+    ],
+    "/event/schedule": [
+      "static/css/9ba13df4f95cf96b.css",
+      "static/chunks/pages/event/schedule-4c9f256bf059a865.js"
+    ],
+    "/fighterslist/application": [
+      "static/chunks/pages/fighterslist/application-018c5c8ae34abd05.js"
+    ],
+    "/fighterslist/block": [
+      "static/chunks/pages/fighterslist/block-51a713ca46e62853.js"
+    ],
+    "/fighterslist/follow": [
+      "static/chunks/pages/fighterslist/follow-9e739164071b3fff.js"
+    ],
+    "/fighterslist/friend": [
+      "static/chunks/pages/fighterslist/friend-9e7d91f28843adc8.js"
+    ],
+    "/fighterslist/mvp": [
+      "static/chunks/pages/fighterslist/mvp-b063965699fa25f8.js"
+    ],
+    "/fighterslist/receivedrequest": [
+      "static/chunks/pages/fighterslist/receivedrequest-98e3fea89c6ce39c.js"
+    ],
+    "/fighterslist/search": [
+      "static/css/614c481950b067d9.css",
+      "static/chunks/pages/fighterslist/search-6ec1d2a3abebe61e.js"
+    ],
+    "/fighterslist/search/result": [
+      "static/chunks/pages/fighterslist/search/result-f193821407e076f0.js"
+    ],
+    "/fighterslist/winning": [
+      "static/chunks/pages/fighterslist/winning-9df7c828964b2bae.js"
+    ],
+    "/information/all/[page]": [],
+    "/information/detail/[slug]": [],
+    "/information/lang/select": [
+      "static/css/90d70dc7dbd41fb2.css",
+      "static/chunks/pages/information/lang/select-feb4bbdc33c9eb3a.js"
+    ],
+    "/information/[category]/[page]": [],
+    "/minigame": [
+      "static/css/0bbc8f62e9821dde.css",
+      "static/chunks/pages/minigame-c54823e6323069e6.js"
+    ],
+    "/point/history": [
+      "static/css/159b9a83aa434547.css",
+      "static/chunks/pages/point/history-5cdd396a3b7ad201.js"
+    ],
+    "/profile/auth": [
+      "static/chunks/pages/profile/auth-769888a3b8f516e3.js"
+    ],
+    "/profile/[sid]": [
+      "static/css/83188ab02c99db8e.css"
+    ],
+    "/profile/[sid]/avatar": [
+      "static/css/c15b11a791cc3a08.css"
+    ],
+    "/profile/[sid]/battlelog": [],
+    "/profile/[sid]/battlelog/avatar": [],
+    "/profile/[sid]/battlelog/casual": [],
+    "/profile/[sid]/battlelog/custom": [],
+    "/profile/[sid]/battlelog/hub": [],
+    "/profile/[sid]/battlelog/rank": [],
+    "/profile/[sid]/battlelog/tounament": [
+      "static/css/26504c8beef4506f.css"
+    ],
+    "/profile/[sid]/club": [
+      "static/css/90b0f9f62f1dc0fc.css"
+    ],
+    "/profile/[sid]/play": [
+      "static/css/608c39702a6050ef.css"
+    ],
+    "/ranking/arcade": [
+      "static/chunks/pages/ranking/arcade-405deb5c7dc81656.js"
+    ],
+    "/ranking/avatar": [
+      "static/chunks/pages/ranking/avatar-5cef9935835a9bf9.js"
+    ],
+    "/ranking/league": [
+      "static/chunks/pages/ranking/league-9d74b1d2ee1a45ac.js"
+    ],
+    "/ranking/master": [
+      "static/css/227df30cb5dade84.css",
+      "static/chunks/pages/ranking/master-4f6a8c5833d2d41b.js"
+    ],
+    "/ranking/point": [
+      "static/chunks/pages/ranking/point-34eff3c41f240a36.js"
+    ],
+    "/reward/challenge": [
+      "static/css/194b39008bedc944.css",
+      "static/chunks/pages/reward/challenge-cebd2aa997140c04.js"
+    ],
+    "/reward/fightingpass": [
+      "static/css/36404210e0ba4368.css",
+      "static/chunks/pages/reward/fightingpass-905aed0f0ba53877.js"
+    ],
+    "/reward/kudos": [
+      "static/css/72c83afc07f55ae8.css",
+      "static/chunks/pages/reward/kudos-b8852e7d68c599a4.js"
+    ],
+    "/reward/masterpass": [
+      "static/css/c1cacb3eaa46bedf.css",
+      "static/chunks/pages/reward/masterpass-98dfaf5a9c005b4e.js"
+    ],
+    "/setting/base": [
+      "static/css/9bcb54cf52a66301.css",
+      "static/chunks/pages/setting/base-3abe10e6f44c19c4.js"
+    ],
+    "/setting/profile": [
+      "static/css/1dbf2b86c479814e.css",
+      "static/chunks/pages/setting/profile-4e5cd795bfa8083c.js"
+    ],
+    "/stats": [
+      "static/css/ce6e3edb03524cd2.css",
+      "static/chunks/pages/stats-46d5602bc676139e.js"
+    ],
+    "/stats/dia": [
+      "static/chunks/pages/stats/dia-fcf214d7b14ee7d9.js"
+    ],
+    "/stats/dia/[YYYYMM]": [],
+    "/stats/dia_master": [
+      "static/chunks/pages/stats/dia_master-b6223964a8410f0d.js"
+    ],
+    "/stats/dia_master/[YYYYMM]": [],
+    "/stats/usagerate": [
+      "static/chunks/pages/stats/usagerate-70150261389946f9.js"
+    ],
+    "/stats/usagerate/[YYYYMM]": [],
+    "/stats/usagerate_master": [
+      "static/chunks/pages/stats/usagerate_master-4cc045093e07d1d0.js"
+    ],
+    "/stats/usagerate_master/[YYYYMM]": [],
+    "/welcome": [
+      "static/css/6327cd9ad6ef49b6.css",
+      "static/chunks/pages/welcome-7d57145c03eb7b6b.js"
+    ]
+  },
+  "adoptedAt": "2026-08-21T21:21:16.736Z"
+}

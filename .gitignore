@@ -12,3 +12,6 @@ out-*.txt
 *response-dump*
 *session*
 *cookies*
+
+# Ralph loop: raw findings stay local, state/log are committed
+research/findings/
