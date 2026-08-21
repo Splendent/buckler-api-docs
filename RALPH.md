@@ -30,11 +30,13 @@ parameters, and enums (including features never wired into the website UI),
 verify them against the live service, and fold results into the docs.
 
 This file follows the pi-ralph-loops task format. On this server the loop
-harness is a Hermes cron job (`buckler-ralph-loop`, every 30m) whose
-monitor_script runs `scripts/ralph-monitor.mjs`: identical output between
-deploys suppresses the agent entirely (free ticks); a changed manifest hash
-wakes exactly one fresh agent iteration, which performs the protocol below and
-ends by adopting the new baseline so the loop goes quiet again.
+harness is `~/.hermes/scripts/buckler-ralph-iter.sh`, invoked back-to-back by
+a no-agent Hermes cron tick (~every 10m, flock-guarded against overlap):
+each invocation first runs the cheap build gate (`scripts/ralph-monitor.mjs`);
+an unchanged build means the iteration returns immediately (the "inter-
+iteration delay"), and a changed manifest wakes exactly one FRESH
+`hermes chat -q` session that performs the protocol below, re-baselines so
+the gate goes quiet, and ends by writing `research/DIGEST-latest.md`.
 
 ## Iteration protocol (on every wake-up)
 
