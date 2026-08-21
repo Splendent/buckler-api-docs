@@ -226,3 +226,53 @@ Literals, query params, and enum values mined from page chunks that are **not ye
 - Minigame client fields without a confirmed server endpoint mapping: `d_care_point`, `d_e_reroll`, `d_egg_point`, `d_memento_point`, `memento_flg`, `memento_hash`, `memento_point_per_after`/`_before`, `egg_point_per_after`/`_before`, `max_monster_count`, `monster_count`, `fighters_id`. These read like server response fields for endpoints only reachable with an initialized minigame user.
 - `/assets/minigame` and `/img/char/` path prefixes in the minigame chunk — static asset roots.
 - `stats` namespace present in locale shells of every stats route; actual chart JSON source still unmapped (see Known non-useful section).
+
+## Stats JSON API (discovered 2026-08-22 — the July "dead end" is resolved)
+
+The stats chart data lives under a second non-`_next/data` API family, sibling to `api/minigame`:
+
+```text
+GET /6/buckler/api/{locale}/stats/{dia|dia_master|usagerate|usagerate_master}/{YYYYMM}
+```
+
+| Path segment | Values | Notes |
+| --- | --- | --- |
+| `{locale}` | `en` confirmed | `ja` returned 404 in tests; the client builds this segment from a page prop (`t`). |
+| `{YYYYMM}` | any published month | `202506` and `202607` verified; the current, unpublished month returns **403**. |
+
+All four variants return HTTP 200 `application/json` (~5MB for `dia`) with a single top-level key:
+
+- `dia` / `dia_master` → `{"diaData": {...}}`
+- `usagerate` / `usagerate_master` → `{"usagerateData": [...]}`
+
+### `diaData` shape (matchup diagrams)
+
+```text
+diaData
+  c   {ci_sort: {"1".."8"}, d_sort: {"1".."8"}}     (per input-type aggregate?)
+  ci  {ci_sort: {"1".."8"}, d_sort: {"1".."8"}}
+```
+
+Each `{"N"}` block: `{opponent_header[], records[]}` — 8 blocks correspond to input-type/league slices. Items:
+
+```json
+{ "id": 2, "name_alpha": "LUKE", "tool_name": "luke", "input_type": "C", "total": "4.834", "_win_rate": 0.4834, "values": [{ "_oid": 21, "_dsort": 0.4527, "sf": 0, "thm": 0, "val": "5.270" }] }
+```
+
+`records[N].values[M]` is the full character-vs-character matrix (`_oid` = opponent character id, `val` = matchup stat as string, `_dsort` = win rate for sorting). `opponent_header` omits `total`/`values`.
+
+### `usagerateData` shape
+
+```json
+[{ "operation_type": 0, "val": [
+  { "league_rank": 0, "league_alpha": "ALL", "val": [
+    { "character_tool_name": "ryu", "character_alpha": "RYU", "play_rate": 8.645, "count": 18, "play_cnt": 0, "total_cnt": 0, "previous_rate": 7.118 } ] } ] }]
+```
+
+Three outer blocks (`operation_type` 0/1/2), each split by `league_rank` (0=All, then league tiers), each with per-character `play_rate` and `previous_rate` (month-over-month delta — the site's ▲/▼ arrows).
+
+### Notes
+
+- Requires the session cookie like every other Buckler route.
+- This is **the** community-wide usage/matchup data source the July survey concluded didn't exist publicly — sf-stats can ingest it directly instead of computing approximations from battlelogs.
+- Mined from `static/chunks/pages/stats/dia-*.js` / `usagerate-*.js`; the `_next/data` shells for `/stats/*` remain empty — the pages fetch these API URLs client-side.

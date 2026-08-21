@@ -32,3 +32,8 @@ Protocol: see `RALPH.md`. Baseline: `research/state.json`.
 - Unverified/blocked: stats chart JSON source (2 passes); minigame api/* (origin-bound auth); auth/relogin* + withdrawal (403); write endpoints (guardrail).
 - Docs: endpoints.md (+Unmapped hints, +battle_change/contests/auth sections, +ranking enums), schemas.md (+adjust, +information, minigame revision), research/COVERAGE-FINAL.md (all 87 routes mapped).
 - Pushed: docs+research pass for iteration 2.
+
+## Iteration 2b 2026-08-22 (deep-dive follow-up) — build jjrVJcYhS5wgT9wuysOV unchanged
+- Found: stats chart data API family `/6/buckler/api/{locale}/stats/{dia|dia_master|usagerate|usagerate_master}/{YYYYMM}` — resolves the two-pass "stats dead end". Confirmed 200 JSON for all four variants (202607, 202506); current month 403 until published; `ja` locale 404s.
+- Schemas documented in endpoints.md (diaData matchup matrix + usagerateData with previous_rate deltas). ~5MB per dia payload.
+- Docs updated; monitor stays IN_SYNC (no deploy; API family is build-independent like api/minigame).
