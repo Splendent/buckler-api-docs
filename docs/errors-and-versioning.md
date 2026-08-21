@@ -75,3 +75,7 @@ Deduplicate records by stable identifiers such as `replay_id` where appropriate,
 - Use bounded retries and conservative caching.
 - Monitor structural changes without publishing raw responses.
 - Treat every new deployment and season as capable of changing enums or semantics.
+
+## Non-`_next/data` API routes
+
+The 2026-08-21 deploy surfaced JSON endpoints outside the page-data scheme (`/6/buckler/api/minigame/*`). These are buildId-independent, so a Capcom rebuild does not invalidate them the way it does `_next/data` URLs. Observed failure modes: `{"data":{"event":"user_not_found",...}}` for accounts that never started the feature, and an HTTP 504 from `api/minigame/user` (transient upstream error, retry with backoff).

@@ -99,8 +99,9 @@ Additional observed filters include `character_filter`, string `character_id` sl
 | `information/all/{page}.json` | `info_list`, `current_page`, `max_page` |
 | `event/schedule.json` | `mame_list`, `extreme_list`, `lucky_cabinet` |
 | `battle_change.json` | `adjust` |
-| `minigame.json` | `common` (embedded `statusCode: 200` observed 2026-08-21) |
-| `point/history.json` | `point`, `point_history` for the authenticated account |
+|| `minigame.json` | `common` (embedded `statusCode: 200` observed 2026-08-21) |
+|| `welcome.json` | `common` (HTTP 200 confirmed 2026-08-21; page-specific data absent) |
+|| `point/history.json` | `point`, `point_history` for the authenticated account |
 | `reward/fightingpass.json` | `battle_pass_list` |
 | `reward/challenge.json` | `challenge_list` |
 | `reward/masterpass.json` | `master_rate_pass_list` |
@@ -108,6 +109,20 @@ Additional observed filters include `character_filter`, string `character_id` sl
 | `setting/profile.json` | profile-card fields |
 
 Account-scoped routes can expose sensitive relationship or profile information. Prefer not to collect them unless the user-facing feature requires them.
+
+## Minigame API routes (discovered 2026-08-21)
+
+The `minigame` page chunk mines a family of real JSON API endpoints under `/6/buckler/api/` — these are **not** `_next/data/{buildId}` routes and do not depend on the buildId:
+
+| Relative path | Status | Observed response |
+| --- | --- | --- |
+| `api/minigame/status` | Confirmed | `{"data":{"event":"user_not_found","stamp":false}}` for an account that has not started the minigame. |
+| `api/minigame/exchange/list` | Confirmed | Same `user_not_found` shape. |
+| `api/minigame/user` | Observed | HTTP 504 gateway timeout on first probe; retry needed. |
+| `api/minigame/encyclopedia/list` | Observed | HTTP 404 HTML error page; likely needs query params (e.g. pagination) or a different base path. |
+| `api/minigame/cleaning`, `cure`, `eggs`, `serving`, `training`, `exchange/start`, `encyclopedia/nfb` | Unverified | Mined from the client chunk; write/action-shaped endpoints left untouched per read-only guardrail. |
+
+Mined literals also reference static asset manifests (`/img/asset.json`, `/img/bg_asset.json`, `/img/stage_asset.json`, etc.) under the minigame asset root.
 
 ## Known non-useful or redirecting page-data routes
 

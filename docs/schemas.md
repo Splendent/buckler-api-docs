@@ -212,6 +212,16 @@ avatar
 
 `equiped` is the upstream spelling in the observed payload. Club profile data included `joined_circle_list` and `main_circle_id` beside `fighter_banner_info`.
 
+## Minigame API payloads (2026-08-21)
+
+Read-only GETs on `/6/buckler/api/minigame/*` returned a compact envelope rather than `pageProps`:
+
+```json
+{ "data": { "event": "user_not_found", "stamp": false } }
+```
+
+`event` is a status string; accounts that have engaged with the Buckler minigame should expect richer objects in `data`. Treat all fields optional.
+
 ## Type-handling recommendations
 
 - Make all properties optional and ignore unknown properties.

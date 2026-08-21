@@ -15,3 +15,11 @@ Protocol: see `RALPH.md`. Baseline: `research/state.json`.
 - Locale shells (no page data): `welcome.json`, `profile/auth.json`, `reward/kudos.json`.
 - 404 on synthetic slugs: `information/detail/{slug}.json`, `battle_change/{version}/character/{id}.json` — need real values; queued for next deploy wake.
 - Docs updated (endpoints.md). Pushed: docs pass for iteration 0.
+
+## Iteration 1 2026-08-21 23:55 CET — build jjrZVJcYhS5wgT9wuysOV (drill baseline -> live)
+- Deploy: +2/-0/~0 routes (`/minigame`, `/welcome`); 2 chunks mined.
+- Found: `minigame` chunk exposes a family of real API endpoints under `/6/buckler/api/minigame/*` (status, user, cleaning, cure, eggs, serving, training, encyclopedia/list, encyclopedia/nfb, exchange/list, exchange/start) — first confirmed non-`_next/data` routes; buildId-independent.
+- Verified: GET `api/minigame/status` and `api/minigame/exchange/list` -> HTTP 200 `{"data":{"event":"user_not_found",...}}` (Confirmed); `api/minigame/user` -> 504 transient; `api/minigame/encyclopedia/list` -> 404 HTML (needs params). Write-shaped endpoints left untouched per read-only guardrail. ~6 requests total, well under cap.
+- Docs updated: endpoints.md (new Minigame API section), schemas.md (minigame envelope), errors-and-versioning.md (non-page-data failure modes).
+- Baseline adopted: monitor STATUS IN_SYNC.
+
