@@ -93,11 +93,13 @@ Additional observed filters include `character_filter`, string `character_id` sl
 | `club/search/result.json` | `circle_search_result_list` |
 | `club/search/recommend.json` | `recommend` |
 | `club/list.json` | `joined_circle_list` |
+| `club/myclub.json` | `common` (embedded `statusCode: 200` observed 2026-08-21) |
 | `club/scout.json` | `received_invite_list` |
 | `club/application.json` | `join_request_list` |
 | `information/all/{page}.json` | `info_list`, `current_page`, `max_page` |
 | `event/schedule.json` | `mame_list`, `extreme_list`, `lucky_cabinet` |
 | `battle_change.json` | `adjust` |
+| `minigame.json` | `common` (embedded `statusCode: 200` observed 2026-08-21) |
 | `point/history.json` | `point`, `point_history` for the authenticated account |
 | `reward/fightingpass.json` | `battle_pass_list` |
 | `reward/challenge.json` | `challenge_list` |
@@ -113,4 +115,6 @@ These findings prevent false assumptions; they are not supported data endpoints:
 
 - **Observed:** `stats.json`, `stats/dia*.json`, and `stats/usagerate*.json` generally returned HTTP 200 shells with only `__lang`, rather than chart data.
 - **Observed:** `profile/{sid}/battlelog/avatar` redirected through Next.js metadata and was not a JSON battle log.
+- **Observed (2026-08-21):** `welcome.json`, `profile/auth.json`, and `reward/kudos.json` returned HTTP 200 shells carrying only locale namespaces (`__lang`, `__namespaces`) via page-data requests; they appear to be HTML-page-only features.
+- **Observed (2026-08-21):** `information/detail/{slug}.json` returned `404` for an arbitrary slug; a real slug from the news listing has not yet been tested.
 - **Unverified:** the stats UI likely obtains chart data elsewhere, but no stable public JSON route was verified. This project intentionally does not speculate about it.
