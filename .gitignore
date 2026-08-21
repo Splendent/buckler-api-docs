@@ -15,3 +15,4 @@ out-*.txt
 
 # Ralph loop: raw findings stay local, state/log are committed
 research/findings/
+research/latest-live.json
