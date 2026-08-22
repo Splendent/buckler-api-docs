@@ -259,7 +259,9 @@ Each `{"N"}` block: `{opponent_header[], records[]}` — 8 blocks correspond to 
 { "id": 2, "name_alpha": "LUKE", "tool_name": "luke", "input_type": "C", "total": "4.834", "_win_rate": 0.4834, "values": [{ "_oid": 21, "_dsort": 0.4527, "sf": 0, "thm": 0, "val": "5.270" }] }
 ```
 
-`records[N].values[M]` is the full character-vs-character matrix (`_oid` = opponent character id, `val` = matchup stat as string, `_dsort` = win rate for sorting). `opponent_header` omits `total`/`values`.
+`records[N].values[M]` is the full character-vs-character matrix. **`values[]` is positional: `values[i]` corresponds to `opponent_header[i]`, always** — do not look cells up by `_oid`. In the per-input-type (`ci`) blocks the header lists each opponent twice (Classic half, then Modern half), so `_oid` values repeat and a `_oid`-keyed lookup silently returns the Classic cell for Modern columns (verified 2026-08-22: 3600/3600 cells align positionally).
+
+Cell fields: `val` = matchup score as string ("-" = no data), win-rate-scaled on a 0–10 scale where 5.0 = even (`record.total == record._win_rate * 10` holds for all rows). Cell `_dsort` mirrors `opponent_header[i]._dsort` exactly — it is a column-level value (the *opponent's* overall win rate), **not** the pairwise rate. No per-pair win rate is exposed beyond the score itself.
 
 ### `usagerateData` shape
 
