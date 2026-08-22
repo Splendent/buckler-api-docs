@@ -21,6 +21,10 @@ It does not provide credentials, session bypasses, private game-service authenti
 - [Ethical use](docs/ethical-use.md)
 - [Node.js example](examples/README.md)
 
+## Used in production
+
+This research powers [SF6 Stats](https://sfstats.app), a free Street Fighter 6 analytics site (MR/LP tracking, match history, replay capture). Its [data limitations page](https://sfstats.app/data) documents what the data can and cannot tell you, and its [/buckler page](https://sfstats.app/buckler) links back here.
+
 ## Confidence labels
 
 Every technical claim should be read with one of these labels:
