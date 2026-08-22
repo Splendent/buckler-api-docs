@@ -263,6 +263,14 @@ Each `{"N"}` block: `{opponent_header[], records[]}` — 8 blocks correspond to 
 
 Cell fields: `val` = matchup score as string ("-" = no data), win-rate-scaled on a 0–10 scale where 5.0 = even (`record.total == record._win_rate * 10` holds for all rows). Cell `_dsort` mirrors `opponent_header[i]._dsort` exactly — it is a column-level value (the *opponent's* overall win rate), **not** the pairwise rate. No per-pair win rate is exposed beyond the score itself.
 
+### Containers: `c` (combined) vs `ci` (per-input-type)
+
+`diaData` holds two top-level containers, each with the same `ci_sort`/`d_sort` × league-block layout:
+
+- **`diaData.ci.ci_sort["1"]`** — 60-column header, 60 records: each character twice (`input_type` "C" then "M"). The record's own input type changes the *whole matrix*, not just the row label: Ryu-as-Classic vs Ryu-as-Modern differ in 60/60 cells (202607). Use this container only when you need Classic/Modern-specific pairs.
+- **`diaData.c.ci_sort["1"]`** — 30-column header, 30 records, no `input_type` anywhere. This is Capcom's combined-input pairwise matrix and the right source for a single per-pair number. Cells are NOT a naive average of the ci C/M pair (max |c − avg| ≈ 0.94 on 202607 — Capcom weights by play volume); treat `c` as canonical.
+- Diagonal cells (`char` vs itself) are `"-"` in both containers; new characters can be absent from the matrix entirely until Capcom publishes their rows.
+
 ### `usagerateData` shape
 
 ```json
