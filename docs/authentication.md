@@ -33,6 +33,23 @@ Referer: https://www.streetfighter.com/6/buckler/en/
 Cookie: (value from BUCKLER_AUTH_COOKIE)
 ```
 
+## Session expiry
+
+**Inferred (2026-12-13, from the open-source client [anderson3x11/shoryu](https://github.com/anderson3x11/shoryu), `lib/buckler/auth.ts`; not yet reproduced by this research):** the login entry page tells when a session ends without reading any profile data.
+
+```http
+GET /6/buckler/en/auth/loginep?redirect_url=/
+Cookie: (value from BUCKLER_AUTH_COOKIE)
+```
+
+Do not follow the redirect. Read the `Set-Cookie` headers of the redirect response:
+
+- the same `buckler_id` value sent back: the session is signed in, and the cookie's `Expires` attribute is when it ends;
+- a different `buckler_id` value: the session is no longer signed in, and Buckler issued an anonymous cookie;
+- no `buckler_id` cookie: the response says nothing about expiry.
+
+Never store or reuse the cookie from this response. The page-data route `auth/loginep.json` is a redirect shell and carries no expiry (see [endpoints](endpoints.md)).
+
 ## Failure modes
 
 A rejected or incomplete session can appear as:
