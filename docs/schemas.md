@@ -111,7 +111,7 @@ Other observed banner fields include `title_plate`, `online_status_info`, `main_
 }
 ```
 
-Also observed under `play`: `character_play_point_infos` with per-character `battle_hub`, `fighting_ground`, and `world_tour` points. A `character_id` of `253` with tool name `all` was observed for aggregate win rates.
+Also observed under `play`: `character_play_point_infos` with per-character `battle_hub`, `fighting_ground`, and `world_tour` points. A `character_id` of `253` with tool name `all` is the aggregate row of `character_win_rates` (Confirmed 2026-12-13): it equals the sum of the per-character rows, so summing every row counts each battle twice.
 
 **Interpretation caution:** `battle_stats` contains aggregate rates or averages and match counts. The frontend exposes season selectors, and the default response appeared season-scoped. That scope is **Observed**, not a guarantee for every field. It is not raw telemetry for the recent battle-log entries.
 
