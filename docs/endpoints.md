@@ -84,19 +84,27 @@ The session cookie and request context are the same as for page-data routes. Dat
 
 | `{action}` | Request body | Data key | Status | Meaning |
 | --- | --- | --- | --- | --- |
-| `highest/master_rating_info` | `targetShortId`, `targetSeasonId`, `locale`, `peak: false` | `response.character_league_infos` | Observed | Each character's highest MR within one Act. Rows can omit `is_played`. Only a positive `league_info.master_rating` is a peak. |
-| `leagueinfo` | `targetShortId`, `targetSeasonId`, `locale`, `peak: false` | `response.character_league_infos` | Inferred | Each character's rating in one Act: current values for the running Act, end-of-Act values for a finished one. |
+| `highest/master_rating_info` | `targetShortId`, `targetSeasonId`, `locale`, `peak` | `response.character_league_infos` | Observed | Each character's highest MR within one Act. Rows can omit `is_played`. Only a positive `league_info.master_rating` is a peak. |
+| `leagueinfo` | `targetShortId`, `targetSeasonId`, `locale`, `peak` | `response.character_league_infos` | Inferred | Each character's rating in one Act: current values for the running Act, end-of-Act values for a finished one. With `targetSeasonId: -1` and `peak: true`, the best across Acts. |
 | `characterwinrate` | `targetShortId`, `targetSeasonId`, `targetModeId`, `lang` | `response.character_win_rates` | Inferred | Per-character battle and win counts for one Act and battle mode. |
 | `characterwinratebyrivalcharacter` | `targetShortId`, `targetSeasonId`, `targetModeId`, `lang` | `response.character_win_rates_by_rival_character` | Inferred | Per-character records against each opponent character for one Act and battle mode. |
 
-`targetModeId` values (Inferred): `1` all modes, `2` Ranked Match, `3` Casual Match, `4` Custom Room, `5` Battle Hub. These differ from the `replay_battle_type` numbering above.
+`targetModeId` values (Observed in the play page code): `1` all modes, `2` Ranked Match, `3` Casual Match, `4` Custom Room, `5` Battle Hub. These differ from the `replay_battle_type` numbering above.
 
 Notes:
 
 - **Observed (2026-12, a production client reading the `highest/master_rating_info` action):** `targetShortId` and `targetSeasonId` were sent as JSON numbers; the current Act is `play.current_season_id` from `profile/{sid}/play.json`. With `peak: true` the scope changes to all Acts, so an explicit Act keeps `peak: false`. That client requests highest MR only for Act 11 and later.
-- **Inferred (from the client below):** a rejected session answers HTTP `403` with `{"message":"AuthError"}`, not a page-data redirect shell.
-- **Inferred (from the open-source client [anderson3x11/shoryu](https://github.com/anderson3x11/shoryu), `lib/buckler/client.ts`):** the `leagueinfo`, `characterwinrate`, and `characterwinratebyrivalcharacter` actions, their bodies, and the `targetModeId` values. That client notes that a string `targetShortId` answers HTTP `500`. This research has not yet reproduced these three actions.
-- **Inferred (same source):** the page-data `play` payload's `character_win_rates` and `character_win_rates_by_rival_character` cover all modes, so a ranked-only or per-Act record needs these actions.
+- **Observed (2026-12-13, play page chunk of build `Eoa1xNAZYC2Vhj7hVb9I_`):** the page's tabs call the actions as follows. Win rates: `characterwinrate`. League: `leagueinfo`. MR: `leagueinfo` for the latest value, `highest/master_rating_info` for the peak. Matchups: `characterwinratebyrivalcharacter`. The bodies are the ones in the table.
+- **Observed (same source):** the Act selector lists `play.season_ids` from `profile/{sid}/play.json` plus `-1`. The win-rate and matchup tabs label `-1` as the total across Acts; the league tab labels it as the best across Acts and sends `peak: true` with it. The MR tab offers neither `-1` nor Act `0`, so it always sends `peak: false`.
+- **Observed (same source):** the page sends no action for the current Act with `targetModeId` `1`; it shows the `play` payload instead. **Inferred:** the page-data `play` payload's `character_win_rates`, `character_win_rates_by_rival_character`, and `character_league_infos` are the current Act across all modes, not lifetime totals, and a ranked-only, other-Act, or all-Act record needs these actions.
+- **Inferred (from the open-source client [anderson3x11/shoryu](https://github.com/anderson3x11/shoryu), `lib/buckler/client.ts`):** a string `targetShortId` answers HTTP `500`, and a rejected session answers HTTP `403` with `{"message":"AuthError"}`, not a page-data redirect shell. This research has not yet reproduced the `leagueinfo`, `characterwinrate`, or `characterwinratebyrivalcharacter` responses.
+
+Other JSON routes the same profile page chunks call (Observed in code 2026-12-13; responses Unverified):
+
+| Path | Method | Notes |
+| --- | --- | --- |
+| `api/{locale}/card/{sid}` | GET | Fighter card shown on profile pages. **Inferred** from the card renderer: cosmetic fields such as `card_design_file_name`, `icon_file_name`, `platform_tool_name`, `home_id`, `favorite_character_tool_name`, and `league_rank_number`. |
+| `api/praise/getpraise/{id}` | GET | Praise (kudos) state. Purpose and response not established. |
 
 ## Rankings
 
